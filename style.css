@@ -1,0 +1,240 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    background: url(bg.png) center center;
+    background-size: cover; 
+}
+
+.container {
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+}
+
+.menu {
+    text-align: center;
+    border-radius: 20px;
+    padding: 40px;
+    height: 100%;
+}
+
+.menu h1 {
+    font-size: 3em;
+    margin-bottom: 10px;
+    color: #000;
+}
+
+.menu p {
+    font-size: 1.2em;
+    margin-bottom: 30px;
+    opacity: 0.9;
+}
+
+.difficulty-buttons {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.difficulty-btn {
+    padding: 15px 40px;
+    font-size: 1.2em;
+    font-weight: bold;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.difficulty-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+}
+
+.difficulty-btn[data-difficulty="easy"] {
+    background: #4caf50;
+    color: white;
+}
+
+.difficulty-btn[data-difficulty="medium"] {
+    background: #ff9800;
+    color: white;
+}
+
+.difficulty-btn[data-difficulty="hard"] {
+    background: #f44336;
+    color: white;
+}
+
+.game {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    padding: 20px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+.game-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding: 15px;
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 10px;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.score, .timer {
+    font-size: 1.5em;
+    font-weight: bold;
+}
+
+.pause-btn {
+    padding: 10px 20px;
+    font-size: 1em;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+    transition: all 0.3s ease;
+}
+
+.pause-btn:hover {
+    background: rgba(255, 255, 255, 0.3);
+}
+
+.game-area {
+    position: relative;
+    width: 100%;
+    height: 600px;
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 15px;
+    overflow: hidden;
+    border: 3px solid rgba(255, 255, 255, 0.3);
+}
+
+.clickable-square {
+    position: absolute;
+    cursor: pointer;
+    border-radius: 10px;
+    transition: transform 0.1s ease;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    border: 3px solid white;
+}
+
+.clickable-square:hover {
+    transform: scale(1.1);
+}
+
+.clickable-square.easy {
+    width: 100px;
+    height: 100px;
+    background: url(hark1.png) no-repeat;
+    background-size: cover;
+    background-position: center;
+}
+
+.clickable-square.medium {
+    width: 80px;
+    height: 80px;
+    background: url(hark2.png)  no-repeat;
+    background-size: cover;
+    background-position: center;
+}
+
+.clickable-square.hard {
+    width: 60px;
+    height: 60px;
+    background: url(hark3.png)  no-repeat;
+    background-size: cover;
+    background-position: center;
+}
+
+.game-over, .game-win {
+    text-align: center;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    padding: 40px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+.game-over h2 {
+    font-size: 2.5em;
+    margin-bottom: 20px;
+    color: #000;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.game-over p {
+    font-size: 1.5em;
+    margin-bottom: 30px;
+}
+
+
+.restart-btn, .menu-btn {
+    padding: 15px 30px;
+    font-size: 1.1em;
+    font-weight: bold;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    margin: 10px;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.restart-btn {
+    background: #2196f3;
+    color: white;
+}
+
+.menu-btn {
+    background: #9e9e9e;
+    color: white;
+}
+
+.restart-btn:hover, .menu-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+}
+
+.hidden {
+    display: none;
+}
+
+.timer.warning {
+    color: #ffeb3b;
+    animation: pulse 0.5s infinite;
+}
+
+.timer.danger {
+    color: #f44336;
+    animation: pulse 0.3s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.1);
+    }
+}
+

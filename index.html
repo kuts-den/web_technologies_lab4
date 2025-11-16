@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Square Clicker Game</title>
+        <link rel="stylesheet" href="style.css">
+    </head>
+    <body>
+        <div class="container">
+            <div id="menu" class="menu">
+                <h1>Dune Clicker</h1>
+                <p>Pop Harkonnen heads before time runs out!</p>
+                <div class="difficulty-buttons">
+                    <button class="difficulty-btn" data-difficulty="easy">Easy</button>
+                    <button class="difficulty-btn" data-difficulty="medium">Medium</button>
+                    <button class="difficulty-btn" data-difficulty="hard">Hard</button>
+                </div>
+            </div>
+
+            <div id="game" class="game hidden">
+                <div class="game-info">
+                    <div class="score">Score: <span id="score">0</span></div>
+                    <div class="timer">Time: <span id="timer">0</span>s</div>
+                </div>
+                <div id="game-area" class="game-area"></div>
+            </div>
+
+            <div id="game-over" class="game-over hidden">
+                <h2>Game Over!</h2>
+                <p>Final Score: <span id="final-score">0</span></p>
+                <button id="restart-btn" class="restart-btn">Play Again</button>
+                <button id="menu-btn" class="menu-btn">Main Menu</button>
+            </div>
+            <div id="win" class="game-win hidden"> 
+                <h2>You won! Arrakis is saved!</h2>
+                <button class="restart-btn">Play Again</button>
+                <button class="menu-btn">Main Menu</button>
+            </div>    
+        </div>
+        <script src="script.js"></script>
+    </body>
+</html>
